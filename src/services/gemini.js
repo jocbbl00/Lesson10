@@ -3,7 +3,7 @@ import { CSV_TOOL_DECLARATIONS } from './csvTools';
 
 const genAI = new GoogleGenerativeAI(process.env.REACT_APP_GEMINI_API_KEY || '');
 
-const MODEL = 'gemini-2.0-flash';
+const MODEL = 'gemini-2.5-flash';
 
 const SEARCH_TOOL = { googleSearch: {} };
 const CODE_EXEC_TOOL = { codeExecution: {} };
@@ -48,13 +48,13 @@ export const streamChat = async function* (history, newMessage, imageParts = [],
 
   const chatHistory = systemInstruction
     ? [
-        {
-          role: 'user',
-          parts: [{ text: `Follow these instructions in every response:\n\n${systemInstruction}` }],
-        },
-        { role: 'model', parts: [{ text: "Got it! I'll follow those instructions." }] },
-        ...baseHistory,
-      ]
+      {
+        role: 'user',
+        parts: [{ text: `Follow these instructions in every response:\n\n${systemInstruction}` }],
+      },
+      { role: 'model', parts: [{ text: "Got it! I'll follow those instructions." }] },
+      ...baseHistory,
+    ]
     : baseHistory;
 
   const chat = model.startChat({ history: chatHistory });
@@ -142,13 +142,13 @@ export const chatWithCsvTools = async (history, newMessage, csvHeaders, executeF
 
   const chatHistory = systemInstruction
     ? [
-        {
-          role: 'user',
-          parts: [{ text: `Follow these instructions in every response:\n\n${systemInstruction}` }],
-        },
-        { role: 'model', parts: [{ text: "Got it! I'll follow those instructions." }] },
-        ...baseHistory,
-      ]
+      {
+        role: 'user',
+        parts: [{ text: `Follow these instructions in every response:\n\n${systemInstruction}` }],
+      },
+      { role: 'model', parts: [{ text: "Got it! I'll follow those instructions." }] },
+      ...baseHistory,
+    ]
     : baseHistory;
 
   const chat = model.startChat({ history: chatHistory });
